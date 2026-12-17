@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Use free calculators for EMI, age, BMI, percentages, discounts, time, conversions, and everyday decisions."
+  >
+
+  <title>TrueCost | Everyday Calculators</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="TrueCost home">
+        <span class="brand-symbol" aria-hidden="true">◆</span>
+        <span>True<span class="brand-highlight">Cost</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#calculator">Calculators</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="eyebrow">One place for everyday calculations</p>
+
+        <h1 id="hero-title">
+          The right calculator for
+          <span>everyday decisions.</span>
+        </h1>
+
+        <p class="hero-description">
+          Work out loan payments, age, health measurements, discounts,
+          dates, conversions, and more. Choose a calculator, enter your
+          details, and get a clear result.
+        </p>
+
+        <a class="button button-primary" href="#calculator">
+          Choose a calculator
+        </a>
+
+        <div class="hero-highlights" aria-label="Website features">
+          <span>Free to use</span>
+          <span>No account required</span>
+          <span>Clear calculations</span>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="calculator-section"
+      id="calculator"
+      aria-labelledby="calculator-section-title"
+    >
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Calculator library</p>
+
+          <h2 id="calculator-section-title">
+            What would you like to calculate?
+          </h2>
+
+          <p>
+            Select a calculator. Enter your values in the input area
+            and press Calculate.
+          </p>
+        </div>
+
+        <div class="calculator-layout">
+          <section
+            class="calculator-card"
+            aria-labelledby="selected-calculator-title"
+          >
+            <div class="calculator-card-header">
+              <div>
+                <p class="card-kicker">Selected tool</p>
+                <h3 id="selected-calculator-title">
+                  EMI calculator
+                </h3>
+              </div>
+
+              <span
+                class="calculator-icon"
+                id="calculator-icon"
+                aria-hidden="true"
+              >
+                ₹
+              </span>
+            </div>
+
+            <div class="field">
+              <label for="calculator-type">Calculator type</label>
+
+              <select id="calculator-type" name="calculator-type">
+                <optgroup label="Finance">
+                  <option value="emi" selected>
+                    EMI / loan payment
+                  </option>
+                  <option value="simple-interest">
+                    Simple interest
+                  </option>
+                  <option value="compound-interest">
+                    Compound interest
+                  </option>
+                  <option value="savings">
+                    Savings goal
+                  </option>
+                  <option value="discount">
+                    Discount
+                  </option>
+                  <option value="gst">
+                    GST
+                  </option>
+                  <option value="tip">
+                    Tip and bill split
+                  </option>
+                </optgroup>
+
+                <optgroup label="Dates and time">
+                  <option value="age">
+                    Age
+                  </option>
+                  <option value="date-difference">
+                    Date difference
+                  </option>
+                  <option value="time-duration">
+                    Time duration
+                  </option>
+                </optgroup>
+
+                <optgroup label="Health">
+                  <option value="bmi">
+                    BMI
+                  </option>
+                </optgroup>
+
+                <optgroup label="Math">
+                  <option value="percentage">
+                    Percentage
+                  </option>
+                  <option value="percentage-change">
+                    Percentage change
+                  </option>
+                </optgroup>
+
+                <optgroup label="Unit conversions">
+                  <option value="weight">
+                    Weight
+                  </option>
+                  <option value="length">
+                    Length
+                  </option>
+                  <option value="temperature">
+                    Temperature
+                  </option>
+                  <option value="area">
+                    Area
+                  </option>
+                  <option value="speed">
+                    Speed
+                  </option>
+                </optgroup>
+
+                <optgroup label="Everyday decisions">
+                  <option value="fuel-cost">
+                    Fuel cost
+                  </option>
+                  <option value="buy-vs-rent">
+                    Buy vs rent
+                  </option>
+                </optgroup>
+              </select>
+
+              <p class="field-help">
+                Choose from 20 calculators across six categories.
+              </p>
+            </div>
+
+            <p
+              class="calculator-description"
+              id="calculator-description"
+            >
+              Estimate your monthly loan payment and total interest.
+            </p>
+
+            <form id="calculator-form" novalidate>
+              <div
+                id="calculator-fields"
+                class="calculator-fields"
+                aria-label="Calculator value inputs"
+              >
+                <!-- Default fields are visible immediately.
+                     JavaScript replaces them when a calculator is chosen. -->
+
+                <div class="field">
+                  <label for="principal">Loan amount (₹)</label>
+                  <input
+                    id="principal"
+                    name="principal"
+                    type="number"
+                    min="0.01"
+                    step="any"
+                    value="500000"
+                    inputmode="decimal"
+                    required
+                  >
+                </div>
+
+                <div class="field">
+                  <label for="rate">
+                    Annual interest rate (%)
+                  </label>
+                  <input
+                    id="rate"
+                    name="rate"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="10"
+                    inputmode="decimal"
+                    required
+                  >
+                </div>
+
+                <div class="field">
+                  <label for="years">
+                    Loan tenure (years)
+                  </label>
+                  <input
+                    id="years"
+                    name="years"
+                    type="number"
+                    min="0.01"
+                    step="any"
+                    value="5"
+                    inputmode="decimal"
+                    required
+                  >
+                </div>
+              </div>
+
+              <p
+                id="form-error"
+                class="form-error"
+                role="alert"
+                hidden
+              ></p>
+
+              <div class="form-actions">
+                <button
+                  class="button button-primary"
+                  type="submit"
+                >
+                  Calculate
+                </button>
+
+                <button
+                  class="button button-secondary"
+                  id="reset-button"
+                  type="button"
+                >
+                  Reset
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <aside
+            class="result-card"
+            id="result-card"
+            aria-labelledby="result-heading"
+          >
+            <p class="card-kicker">Your result</p>
+
+            <h3 id="result-heading">
+              Monthly EMI
+            </h3>
+
+            <p
+              class="result-primary"
+              id="result-primary"
+              aria-live="polite"
+            >
+              Enter your details
+            </p>
+
+            <p
+              class="result-summary"
+              id="result-summary"
+            >
+              Fill in the fields and select Calculate to see your result.
+            </p>
+
+            <div
+              class="result-details"
+              id="result-details"
+              aria-live="polite"
+            ></div>
+
+            <div class="calculation-note">
+              <h4>How this result is calculated</h4>
+
+              <p id="calculation-explanation">
+                The calculation method will appear here.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <noscript>
+          <p class="noscript-message">
+            Please enable JavaScript to use the calculators.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section
+      class="how-section"
+      id="how-it-works"
+      aria-labelledby="how-title"
+    >
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Simple to use</p>
+          <h2 id="how-title">How it works</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Choose a calculator</h3>
+            <p>Select the calculation you need from the menu.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Enter your details</h3>
+            <p>
+              Provide the amounts, dates, or measurements requested.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Understand the result</h3>
+            <p>
+              See the answer, supporting figures, and calculation method.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="about-section"
+      id="about"
+      aria-labelledby="about-title"
+    >
+      <div class="container about-inner">
+        <div>
+          <p class="eyebrow">About TrueCost</p>
+          <h2 id="about-title">
+            Useful answers, without the guesswork.
+          </h2>
+        </div>
+
+        <p>
+          TrueCost brings practical calculators together in one
+          easy-to-use website. Calculations run in your browser.
+          Financial and health results are estimates based on
+          the information you enter.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="current-year">2026</span> TrueCost</p>
+      <p>
+        Created for the Elevate Labs Web Development Internship · Task 5
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
